@@ -27,7 +27,7 @@
 5. **阶段 4（Rules 9–11 · 硬门禁 Gate 2）**：2×2 对称样本矩阵（含阴性/失败对照）$\rightarrow$ 钢人化替代解释攻防 $\rightarrow$ 结论失效边界/反转条件
 6. **阶段 5（Rule 15）**：跨模型 / 独立子代理对抗审校（防同源误差，分歧回溯一手原数据）
 7. **阶段 6（Rule 16 · 硬门禁 Gate 3）**：EMNLP ALCE 双指标引用审计（Citation Recall × Citation Precision）
-8. **阶段 7（Rules 12–14）**：哈佛三步引言 + 主张/证据/含义分析（旧知引新知）+ 结论型标题与马提尼杯结构
+8. **阶段 7（Rules 12–14）**：哈佛三步引言 + 主张/证据/含义分析（旧知引新知）+ 结论型标题与马提尼杯结构，支持一键导出 **HTML / Word（`.docx`） / PDF**
 
 ---
 
@@ -37,11 +37,13 @@
 .
 ├── README.md
 ├── SKILL.md                                  # 技能主入口指令
+├── scripts/
+│   └── export_report.py                      # 一键导出单文件 HTML / Word (.docx) / A4 PDF
 ├── references/
 │   ├── source-and-search-protocol.md         # Rules 4–7：分层取证、横向阅读、独立性与双向引文
 │   ├── analysis-and-falsification.md         # Rules 8–11：预注册门禁、2×2 对照、反证与失效边界
 │   ├── ai-verification-and-audit.md          # Rules 15–16 & 模式 B：对抗审校与 ALCE 引用审计
-│   └── writing-and-visualization.md          # Rules 12–14：哈佛引言、叙事流与马提尼杯结构
+│   └── writing-and-visualization.md          # Rules 12–14：哈佛引言、叙事流、马提尼杯与多格式交付
 └── templates/
     ├── research-brief-template.md            # 研究立项书与预注册方法论模板
     ├── research-report-template.md           # 深度研究报告模板
@@ -74,3 +76,11 @@ git clone https://github.com/Zzzzxb-study/risk-deep-search.git ~/.agents/skills/
 - **指定目的研究（模式 A 定制）**：「用 `deep-research` 模式 A 调研当前主流开源 RAG 检索引擎的真实延迟与召回边界——研究目的：为我团队的技术选型提供依据。」
 - **研究审计（模式 B）**：「用 `deep-research` 模式 B 审计下面这份研究报告，检查是否存在同源引用、幸存者偏差与引用失真。」
 - **轻量深搜（模式 C）**：「用 `deep-research` 模式 C 核查这篇论文关于某基准数据集的结论是否被后续研究复现或推翻。」
+
+### 多格式报告导出（HTML / Word / PDF）
+
+技能内置本地导出脚本（依赖 Python `markdown`、`beautifulsoup4`、`python-docx` 及系统 Chrome/Edge 或 Playwright，无需 Pandoc）：
+
+```bash
+python scripts/export_report.py <报告路径.md> --formats html,docx,pdf
+```

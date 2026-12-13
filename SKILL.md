@@ -77,11 +77,12 @@ description: >-
 7. **阶段 6：ALCE 双维度引用审计（Rule 16 — 硬门禁 Gate 3）**
    - 详细操作见 [AI 核验与研究审计指南](./references/ai-verification-and-audit.md)。
    - 逐条核查报告核心主张的 **Citation Recall（引用召回率：所有重要论断是否都有实证支撑）** 与 **Citation Precision（引用精确率：每条引用是否真正、精准地支撑该具体论断，而非仅主题相关）**。
-8. **阶段 7：结论导向写作与视觉表达（Rules 12–14）**
+8. **阶段 7：结论导向写作、视觉表达与多格式交付（Rules 12–14）**
    - 详细操作见 [写作结构与视觉表达规范](./references/writing-and-visualization.md)。
    - **Rule 12**：采用哈佛写作中心引言结构（必要背景 → 利害 Stakes → 核心论点），次要背景放回对应发现段落中按需展开。
    - **Rule 13**：实质段落遵循「主张 → 证据 → 含义分析」，句子衔接遵循“旧知引新知（Old-to-New）”，做一遍“外行读者跳脱检查”。
    - **Rule 14**：每页/每节一个核心观点，全部使用**结论型标题（Action Title）**（只读标题即可串起完整论证链）；复杂数据采用斯坦福**马提尼杯结构（Martini Glass）**（先导读叙事主线，再开放可自主探索的明细与分层数据）。
+   - **多格式导出（按用户需要）**：完成 Markdown 主报告后，如用户要求导出 **HTML / Word（`.docx`） / PDF**，直接运行内置脚本 [export_report.py](./scripts/export_report.py) 一键转换并校验生成文件。
 
 ---
 
@@ -96,8 +97,9 @@ description: >-
 | [AI 核验与研究审计指南](./references/ai-verification-and-audit.md) | 进入**阶段 5–6**，或以**模式 B（研究审计）**启动时必读 |
 | [写作结构与视觉表达规范](./references/writing-and-visualization.md) | 进入**阶段 7**起草与审校最终报告前必读 |
 | [研究立项书模板](./templates/research-brief-template.md) | 模式 A 在**阶段 0–2**锁定问题边界与预注册方法论时读取 |
-| [深度研究报告模板](./templates/research-report-template.md) | 模式 A 在**阶段 7**输出最终决策报告时读取 |
+| [深度研究报告模板](./templates/research-report-template.md) | 模式 A 在**阶段 7**输出最终研究报告时读取 |
 | [研究审计报告模板](./templates/research-audit-template.md) | 模式 B 输出审计结论、可信度评分与修补清单时读取 |
+| [多格式报告导出脚本](./scripts/export_report.py) | 阶段 7 需要将 Markdown 报告导出为 **HTML / Word（`.docx`） / PDF** 时执行 |
 
 ---
 

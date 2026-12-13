@@ -58,3 +58,22 @@
 
 1. **杯柱（Author-Driven Spine，前导叙事）**：由作者主导，按严密逻辑顺序带读者依次看清 3–5 个最核心的发现，并手把手解释每张图表该看哪里、为什么重要。
 2. **杯口（Reader-Driven Exploration，自主探索区）**：当读者已经掌握全局框架和指标口径后，在报告后半段或附录开放结构化的**全量明细表、分行业/分区域切片表、原始数据索引与假设参数表**，让有特定兴趣的读者自由下钻、交叉比对，甚至发现作者未曾展开的细节规律。
+
+---
+
+## 四、多格式交付规范（HTML / Word / PDF 一键导出）
+
+当用户要求将最终研究报告导出为 **HTML、Word（`.docx`）或 PDF** 时，先定稿完整的 Markdown 源文件，再调用本技能内置脚本 `scripts/export_report.py` 导出：
+
+```bash
+# 同时导出 HTML + Word (.docx) + PDF（默认全量导出到同目录）
+python scripts/export_report.py <报告路径.md> --formats html,docx,pdf
+
+# 仅导出指定格式并指定输出目录
+python scripts/export_report.py <报告路径.md> --formats html,pdf --output-dir ./exports
+```
+
+### 面向多格式导出的排版纪律
+1. **符号统一用 Unicode 而非原始 LaTeX**：导出 Word/HTML 时，行内符号优先写成 `≥`、`≤`、`×`、`→`、`±`，避免在表头或正文混入未渲染的 `$...$` 源码。
+2. **控制表格列宽以适配 A4 竖排 PDF**：单张表格尽量控制在 **4–6 列**以内，长说明拆分到正文或附录，避免 PDF 导出时文字过度挤压折行。
+3. **交付前必须做产物核验**：确认生成的 `.html`（UTF-8 完整）、`.docx`（可被 `python-docx` 正常解析）、`.pdf`（文件头 `%PDF-` 且体积正常）均无报错或空白页后再交给用户。
